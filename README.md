@@ -84,4 +84,3 @@ Aplicações não usam `schema:update` em runtime. O schema aplica constraints d
 Filas de entrada e DLQ são `wager-transactions.fifo` e `wager-transactions-dlq.fifo`. O processo cria/verifica essas filas e configura redrive após cinco recebimentos. Eventos Outbox são publicados em `wager-events.fifo`. `SQS_ENDPOINT`, região e credenciais locais podem ser definidos no `.env`; os valores `test` não são credenciais AWS.
 
 O processamento usa Inbox e Outbox no PostgreSQL. Mensagens SQS são removidas apenas após commit; eventos são enviados somente depois do commit. Consulte `ARCHITECTURE.md` para políticas de retry, recuperação e limitações conhecidas.
-# distributed-wagering-processor
